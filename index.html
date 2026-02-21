@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก เนยยปฏิปทา | พระอาจารย์ ธีร์ ธีรชโย</title>
+    <!-- Google Fonts : Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Flatpickr for Thai date picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Thai', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fff9e6 0%, #fff2d7 50%, #ffefd1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .form-card {
+            max-width: 980px;
+            width: 100%;
+            background: rgba(255, 255, 245, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 30px 60px rgba(210, 170, 80, 0.2), 0 15px 30px rgba(160, 120, 40, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(255, 235, 180, 0.8);
+            transition: 0.25s;
+        }
+
+        /* header สีทองพาสเทลอ่อน */
+        .hero-header {
+            background: linear-gradient(135deg, #fff0cf 0%, #ffe8bc 70%, #ffe0b0 100%);
+            padding: 2rem 2rem 1.8rem 2rem;
+            color: #5a4a2e;
+            border-bottom: 4px solid #ffe9b0;
+            box-shadow: inset 0 -2px 10px rgba(255, 245, 200, 0.7);
+        }
+
+        .hero-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+            word-break: keep-all;
+            text-shadow: 2px 2px 0 rgba(255, 240, 180, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-header h1 i {
+            color: #b38f4a;
+            font-size: 2.6rem;
+        }
+
+        .hero-header .monk-name {
+            font-size: 1.8rem;
+            font-weight: 500;
+            background: rgba(255, 240, 180, 0.6);
+            border-radius: 60px;
+            padding: 0.3rem 1.8rem;
+            display: inline-block;
+            margin-top: 0.2rem;
+            border: 1px solid #f5cf8a;
+            color: #5a451f;
+        }
+
+        .sub-header {
+            font-size: 1.2rem;
+            margin-top: 1.3rem;
+            font-weight: 400;
+            background: rgba(255, 245, 210, 0.7);
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border-left: 8px solid #f5cf8a;
+            color: #4d3e24;
+        }
+
+        /* จัดสองบรรทัดตามที่ขอ */
+        .sub-header p {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        .sub-header p:last-child {
+            margin-bottom: 0;
+            margin-top: 0.3rem;
+        }
+        .sub-header i.fa-phone-alt {
+            color: #b38f4a;
+            margin-right: 6px;
+        }
+
+        .form-body {
+            padding: 2.2rem 2.5rem;
+        }
+
+        .question-group {
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed #e8d9bc;
+            padding-bottom: 1.8rem;
+        }
+
+        .q-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #7b6137;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .q-title i {
+            color: #d4a15a;
+            font-size: 1.3rem;
+            width: 32px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #f5e2c2;
+            border-radius: 40px;
+            font-size: 1rem;
+            background-color: #fffffa;
+            transition: all 0.15s;
+            font-family: 'Noto Sans Thai', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #e6c28a;
+            box-shadow: 0 0 0 4px rgba(230, 194, 138, 0.2);
+            background-color: #ffffff;
+        }
+
+        .inline-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.8rem;
+            align-items: center;
+        }
+
+        .inline-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+            background: #fef6e3;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid #f0dbbc;
+        }
+
+        .short-input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .short-input-group select {
+            width: auto;
+            min-width: 150px;
+        }
+
+        .short-input-group input {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.8rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: #fef6e3;
+            padding: 5px 18px 5px 12px;
+            border-radius: 34px;
+            border: 1px solid #f0dbbc;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 6px;
+            accent-color: #d4a15a;
+        }
+
+        .booking-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #fef6e3;
+            padding: 22px 20px;
+            border-radius: 32px;
+            border: 1px solid #f0dbbc;
+        }
+
+        .booking-col {
+            width: 100%;
+        }
+
+        .booking-col label {
+            font-weight: 600;
+            color: #8b6f40;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .time-slot-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .time-slot-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            background: #fef2d4;
+            padding: 8px 18px;
+            border-radius: 40px;
+            white-space: nowrap;
+        }
+
+        .notify-message {
+            font-size: 0.95rem;
+            margin-top: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #fff3d6;
+            color: #856404;
+            border-left: 6px solid #e6b12e;
+        }
+
+        .notify-error {
+            background: #f8d7da;
+            border-left-color: #b33c2f;
+            color: #721c24;
+        }
+
+        .btn-submit {
+            background: linear-gradient(125deg, #f5cf8a, #ffe0a8);
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4d3e24;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 0 #d4a15a;
+            margin: 2rem 0 0.5rem 0;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            border: 1px solid #ffe9b0;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(125deg, #eac27c, #f5d79c);
+            transform: translateY(3px);
+            box-shadow: 0 7px 0 #b58d40;
+        }
+
+        .btn-submit i {
+            font-size: 2rem;
+            color: #8b6f40;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #b58d40;
+        }
+
+        /* success panel */
+        .success-panel {
+            background: #fef8e7;
+            border-radius: 60px;
+            padding: 2.2rem 2rem;
+            text-align: center;
+            border: 2px solid #fad480;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            box-shadow: inset 0 0 0 3px #fff3cf;
+            color: #4d3d1e;
+        }
+
+        .success-panel i {
+            font-size: 3rem;
+            background: #f5cf8a;
+            color: white;
+            border-radius: 50%;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .phone-error {
+            color: #b33c2f;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        footer {
+            background: #f5e2c2;
+            color: #5a4a2e;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1rem;
+            border-top: 2px solid #fff0cf;
+        }
+
+        footer i {
+            color: #b38f4a;
+        }
+    </style>
+</head>
+<body>
+<div class="form-card" id="mainFormCard">
+    <div class="hero-header">
+        <h1>
+            <i class="fas fa-dharmachakra"></i> 
+            สมัครสมาชิก “เนยยปฏิปทา”
+        </h1>
+        <div class="monk-name">โดย พระอาจารย์ ธีร์ ธีรชโย</div>
+        <div class="sub-header">
+            <p>
+                <i class="fas fa-spa" style="margin-right:10px;"></i> 
+                “ผู้ที่สนใจเข้าร่วมปฏิบัติธรรมตามแนวทาง 'เนยยปฏิปทา' 
+                โดยพระอาจารย์ ธีร์ ธีรชโย ณ ภูตถาคต (Buddha Valley) อ.เชียงคาน จ.เลย
+            </p>
+            <p>
+                สามารถกรอกรายละเอียดของท่านเพื่อสมัครสมาชิก และจองวัน-เวลาในการปุจฉา-วิสัชนา (สอบถามความเข้าใจ)
+            </p>
+            <p>
+                โดยติดต่อสอบถามข้อมูลเพิ่มเติมได้ที่ คุณกุ้ง <i class="fas fa-phone-alt"></i> โทร./ไลน์ : 081-6418871”
+            </p>
+        </div>
+    </div>
+
+    <div class="form-body" id="formBody">
+        <form id="dhammaForm">
+            <!-- 1. คำนำหน้า + อื่นๆ -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-user-tie"></i> 1. กรุณาระบุคำนำหน้า</div>
+                <div class="short-input-group">
+                    <select id="prefix" name="entry.353809154" required>
+                        <option value="">เลือกคำนำหน้า</option>
+                        <option value="พระ">พระ</option>
+                        <option value="สามเณร">สามเณร</option>
+                        <option value="นักบวชหญิง/ภิกษุณี/สามเณรี">นักบวชหญิง/ภิกษุณี/สามเณรี</option>
+                        <option value="แม่ชี">แม่ชี</option>
+                        <option value="นาย">นาย</option>
+                        <option value="นางสาว">นางสาว</option>
+                        <option value="นาง">นาง</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                    </select>
+                    <input type="text" id="otherPrefix" placeholder="ระบุคำนำหน้าอื่นๆ (ถ้าเลือกอื่นๆ)">
+                </div>
+            </div>
+
+            <!-- 2. ชื่อ-นามสกุล/ฉายา -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-pen"></i> 2. ชื่อ-นามสกุล / ฉายา (สำหรับพระ/สามเณร)</div>
+                <input type="text" id="fullname" name="entry.2049132472" placeholder="เช่น พระอธิการสมชาย ฐานุตฺตโม หรือ นายสมชาย ใจดี" required>
+            </div>
+
+            <!-- 3. อายุ (ปี) -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-calendar-alt"></i> 3. อายุ (ปี)</div>
+                <input type="number" id="age" name="entry.765389176" min="1" max="120" required>
+            </div>
+
+            <!-- 4. อายุ (พรรษา) หรือ ไม่มี -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-leaf"></i> 4. อายุ (พรรษา) ในกรณีที่เป็นพระภิกษุ (ถ้าไม่ใช่พระภิกษุ พิมพ์ "ไม่มี")</div>
+                <input type="text" id="pansa" name="entry.1662275130" placeholder="เช่น 10 หรือ ไม่มี" required>
+            </div>
+
+            <!-- 5. เบอร์โทร 10 หลัก พร้อมตรวจสอบ -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-phone-alt"></i> 5. เบอร์โทรศัพท์ (กรุณากรอกให้ครบ 10 หลัก)</div>
+                <input type="tel" id="phone" name="entry.2141710331" placeholder="0812345678" pattern="\d{10}" maxlength="10" required>
+                <div id="phoneError" class="phone-error hidden">กรุณากรอกเบอร์โทร 10 หลัก</div>
+            </div>
+
+            <!-- 6. ที่อยู่ปัจจุบัน -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-home"></i> 6. ที่อยู่ปัจจุบันของท่าน</div>
+                <input type="text" id="address" name="entry.1889799610" required>
+            </div>
+
+            <!-- 7. เลือกวันเวลา (จำลอง availability) เริ่ม 1 เม.ย - 24 ก.ค. -->
+            <div class="question-group">
+                <div class="q-title"><i class="far fa-calendar-check"></i> 7. เลือกวัน เวลา ในการเข้ารับการปุจฉา-วิสัชนา</div>
+                <div class="booking-row">
+                    <div class="booking-col">
+                        <label><i class="far fa-calendar"></i> เลือกวันที่</label>
+                        <input type="text" id="bookingDate" placeholder="เดือน/วัน/ปี" required>
+                    </div>
+                    <div class="booking-col">
+                        <label><i class="far fa-clock"></i> เลือกช่วงเวลา</label>
+                        <div class="time-slot-group">
+                            <label><input type="radio" name="timeSlot" value="10.00-12.00" required> 10.00-12.00 น.</label>
+                            <label><input type="radio" name="timeSlot" value="14.00-16.00" required> 14.00-16.00 น.</label>
+                        </div>
+                    </div>
+                </div>
+                <div id="availabilityMsg" class="notify-message">📅 กรุณาเลือกวันและเวลาเพื่อตรวจสอบสถานะ</div>
+                <input type="hidden" id="selectedSlot" name="entry.1820499444">
+            </div>
+
+            <!-- 8. เหตุผลที่สนใจ -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-heart"></i> 8. เหตุผลที่ท่านสนใจการปฏิบัติธรรมตามเนยยปฏิปทา</div>
+                <textarea id="reason" name="entry.1662275130" rows="3" required></textarea>
+            </div>
+
+            <!-- 9. แนวทางที่ผ่านมา (เลือกได้หลายอัน) -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-dharmachakra"></i> 9. แนวทางการปฏิบัติที่ผ่านมา (เลือกได้มากกว่า 1)</div>
+                <div class="checkbox-group" id="practiceGroup">
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="อานาปานสติ"> อานาปานสติ</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="พอง-หยุบ"> พอง-หยุบ</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="กสิณ"> กสิณ</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="พรหมวิหาร เช่น เมตตาภาวนา"> พรหมวิหาร</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="อนุสติ"> อนุสติ</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="อิริยาบถบรรพ"> อิริยาบถบรรพ</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="เนยยปฏิปทา"> เนยยปฏิปทา</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="ไม่เคยปฏิบัติแนวทางใดๆ มาก่อน"> ไม่เคยปฏิบัติแนวทางใดๆ มาก่อน</label>
+                    <label class="checkbox-item"><input type="checkbox" name="practice" value="อื่นๆ"> อื่นๆ <input type="text" id="otherPractice" placeholder="ระบุ..." style="width:130px; margin-left:8px;"></label>
+                </div>
+                <input type="hidden" name="entry.833173795" id="practiceFinalValue">
+            </div>
+
+            <!-- 10. ยินดีปฏิบัติตามข้อกำหนด -->
+            <div class="question-group">
+                <div class="q-title"><i class="fas fa-hand-holding-heart"></i> 10. ข้าพเจ้ายินดีที่จะปฏิบัติตามข้อกำหนดของแนวทางเนยยปฏิปทา ทุกประการ</div>
+                <div class="inline-options" style="flex-direction: row; gap: 1rem;">
+                    <label style="white-space: nowrap;"><input type="radio" name="consent" value="ยินดี" required> ยินดี</label>
+                    <label style="white-space: nowrap;"><input type="radio" name="consent" value="ไม่ยินดี" required> ไม่ยินดี</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> ส่งข้อมูลเพื่อสมัคร</button>
+        </form>
+
+        <!-- Success Panel (hidden at start) -->
+        <div id="successPanel" class="success-panel hidden">
+            <i class="fas fa-check-circle"></i><br>
+            ข้อมูลที่ท่านส่งมานั้น ทางแอดมินจะติดต่อกลับผ่านเบอร์โทรศัพท์ เพื่อยืนยันวัน-เวลา ในการปุจฉา-วิสัชนา ต่อไป
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-dharmachakra"></i> วัดภูตถาคต · เนยยปฏิปทา · พระอาจารย์ ธีร์ ธีรชโย
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    (function() {
+        // เริ่มต้น EmailJS (ต้องลงทะเบียนและใช้ Public Key จริง)
+        emailjs.init("YOUR_PUBLIC_KEY"); // <-- ต้องเปลี่ยนเป็น Public Key ของคุณ
+
+        // จำลองฐานข้อมูลการจอง: key = date|time
+        const bookedSlots = new Set([
+            "2025-04-10|10.00-12.00",
+            "2025-04-15|14.00-16.00",
+            "2025-05-01|10.00-12.00",
+            "2025-05-20|14.00-16.00",
+            "2025-06-12|10.00-12.00"
+        ]);
+
+        const dateInput = document.getElementById('bookingDate');
+        const timeRadios = document.querySelectorAll('input[name="timeSlot"]');
+        const availabilityMsg = document.getElementById('availabilityMsg');
+        const selectedSlotHidden = document.getElementById('selectedSlot');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // กำหนด flatpickr ระหว่าง 1 เม.ย ถึง 24 ก.ค.
+        flatpickr(dateInput, {
+            minDate: "2025-04-01",
+            maxDate: "2025-07-24",
+            dateFormat: "Y-m-d",
+            locale: { firstDayOfWeek: 1 },
+            onChange: function(selectedDates, dateStr, instance) {
+                checkAvailability();
+            }
+        });
+
+        function checkAvailability() {
+            const date = dateInput.value;
+            const time = document.querySelector('input[name="timeSlot"]:checked')?.value;
+            if (date && time) {
+                const key = date + '|' + time;
+                if (bookedSlots.has(key)) {
+                    availabilityMsg.innerHTML = '⛔ วันและเวลาที่เลือก ไม่ว่าง (ถูกจองแล้ว) กรุณาเลือกใหม่';
+                    availabilityMsg.classList.add('notify-error');
+                } else {
+                    availabilityMsg.innerHTML = '✅ วันและเวลาที่เลือก ว่าง สามารถจองได้';
+                    availabilityMsg.classList.remove('notify-error');
+                }
+                selectedSlotHidden.value = date + ' ' + time;
+            } else {
+                availabilityMsg.innerHTML = '📅 กรุณาเลือกวันและเวลาให้ครบ';
+                availabilityMsg.classList.remove('notify-error');
+            }
+        }
+
+        timeRadios.forEach(radio => radio.addEventListener('change', checkAvailability));
+
+        // ตรวจสอบเบอร์โทร 10 หลัก ขณะกรอก
+        const phoneInput = document.getElementById('phone');
+        const phoneError = document.getElementById('phoneError');
+        phoneInput.addEventListener('input', function() {
+            const val = phoneInput.value.replace(/\D/g, '');
+            if (val.length !== 10) {
+                phoneError.classList.remove('hidden');
+            } else {
+                phoneError.classList.add('hidden');
+            }
+        });
+
+        // ฟังก์ชันส่งอีเมลแจ้งเตือนผ่าน EmailJS
+        function sendEmailNotification(formData) {
+            return new Promise((resolve, reject) => {
+                // เตรียมข้อมูลสำหรับอีเมล
+                const templateParams = {
+                    to_email: 's.thanasilangkoon@gmail.com',
+                    from_name: 'ระบบสมัครสมาชิกเนยยปฏิปทา',
+                    prefix: formData.get('prefix') || 'ไม่ระบุ',
+                    fullname: formData.get('fullname') || 'ไม่ระบุ',
+                    age: formData.get('age') || 'ไม่ระบุ',
+                    pansa: formData.get('pansa') || 'ไม่มี',
+                    phone: formData.get('phone') || 'ไม่ระบุ',
+                    address: formData.get('address') || 'ไม่ระบุ',
+                    booking_slot: formData.get('booking_slot') || 'ไม่ระบุ',
+                    reason: formData.get('reason') || 'ไม่ระบุ',
+                    practice: formData.get('practice') || 'ไม่ระบุ',
+                    consent: formData.get('consent') || 'ไม่ระบุ'
+                };
+
+                // ส่งอีเมลผ่าน EmailJS
+                emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                    .then(function(response) {
+                        console.log('อีเมลส่งสำเร็จ:', response);
+                        resolve(response);
+                    }, function(error) {
+                        console.error('ส่งอีเมลล้มเหลว:', error);
+                        reject(error);
+                    });
+            });
+        }
+
+        // FORM SUBMIT
+        const form = document.getElementById('dhammaForm');
+        const successPanel = document.getElementById('successPanel');
+        const formBody = document.getElementById('formBody');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // เบอร์โทรตรวจสอบ 10 หลักอีกครั้ง
+            const phoneRaw = phoneInput.value.replace(/\D/g, '');
+            if (phoneRaw.length !== 10) {
+                alert('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก');
+                return;
+            }
+
+            // ตรวจสอบวัน/เวลาถูกเลือกและว่าง
+            const dateVal = dateInput.value;
+            const timeVal = document.querySelector('input[name="timeSlot"]:checked')?.value;
+            if (!dateVal || !timeVal) {
+                alert('กรุณาเลือกวันและเวลาที่ต้องการจอง');
+                return;
+            }
+            const key = dateVal + '|' + timeVal;
+            if (bookedSlots.has(key)) {
+                alert('วันและเวลาที่เลือกไม่ว่าง กรุณาเลือกใหม่');
+                return;
+            }
+
+            // Disable ปุ่ม submit ป้องกันการกดซ้ำ
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> กำลังส่งข้อมูล...';
+
+            // รวม checkbox practice
+            let practices = [];
+            document.querySelectorAll('input[name="practice"]:checked').forEach(cb => {
+                if (cb.value === 'อื่นๆ') {
+                    const otherText = document.getElementById('otherPractice').value.trim();
+                    if (otherText) practices.push('อื่นๆ: ' + otherText);
+                    else practices.push('อื่นๆ');
+                } else {
+                    practices.push(cb.value);
+                }
+            });
+            if (practices.length === 0) practices.push('ไม่ระบุ');
+            document.getElementById('practiceFinalValue').value = practices.join(', ');
+
+            // จัดการคำนำหน้า + อื่นๆ
+            let prefix = document.getElementById('prefix').value;
+            if (prefix === 'อื่นๆ') {
+                const otherPrefix = document.getElementById('otherPrefix').value.trim();
+                if (otherPrefix) prefix = otherPrefix;
+            }
+
+            // เตรียมข้อมูลสำหรับ Google Forms
+            const googleFormData = new FormData();
+            googleFormData.append('entry.353809154', prefix);
+            googleFormData.append('entry.2049132472', document.getElementById('fullname').value);
+            googleFormData.append('entry.765389176', document.getElementById('age').value);
+            googleFormData.append('entry.1662275130', document.getElementById('pansa').value);
+            googleFormData.append('entry.2141710331', phoneRaw);
+            googleFormData.append('entry.1889799610', document.getElementById('address').value);
+            googleFormData.append('entry.1820499444', 'เหตุผล: ' + document.getElementById('reason').value + '; แนวทาง: ' + practices.join(', '));
+            const consentVal = document.querySelector('input[name="consent"]:checked')?.value || '';
+            googleFormData.append('entry.833173795', consentVal);
+
+            // เตรียมข้อมูลสำหรับอีเมล (แยกจาก google form data)
+            const emailData = new Map();
+            emailData.set('prefix', prefix);
+            emailData.set('fullname', document.getElementById('fullname').value);
+            emailData.set('age', document.getElementById('age').value);
+            emailData.set('pansa', document.getElementById('pansa').value);
+            emailData.set('phone', phoneRaw);
+            emailData.set('address', document.getElementById('address').value);
+            emailData.set('booking_slot', dateVal + ' ' + timeVal);
+            emailData.set('reason', document.getElementById('reason').value);
+            emailData.set('practice', practices.join(', '));
+            emailData.set('consent', consentVal);
+
+            // ส่งไป Google Forms ก่อน
+            fetch('https://docs.google.com/forms/d/e/1FAIpQLSckpR4JmMXNHMOAT-liG7S6Ul_FEbLopM63fJEiFjLuji0eLw/formResponse', {
+                method: 'POST',
+                mode: 'no-cors',
+                body: googleFormData
+            }).then(() => {
+                // ส่งอีเมลแจ้งเตือน
+                return sendEmailNotification(emailData);
+            }).then(() => {
+                // อัพเดท UI
+                form.classList.add('hidden');
+                successPanel.classList.remove('hidden');
+                submitBtn.disabled = false;
+            }).catch(error => {
+                console.error('Error:', error);
+                alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ส่งข้อมูลเพื่อสมัคร';
+            });
+        });
+    })();
+</script>
+</body>
+</html>
